@@ -14,12 +14,10 @@ Then open `http://localhost:8000`.
 
 ## Publish with GitHub Pages
 
-1. In the repository, open **Settings → Pages**.
-2. Under **Build and deployment**, set the source to **GitHub Actions**.
-3. Pushes to `main` deploy the site using `.github/workflows/pages.yml`.
-
-The deployed page embeds the configured Apps Script URL. If the deployment does not allow embedding, use the built-in **Open in new tab** link or update its Apps Script deployment to allow iframe access.
+The GitHub Actions workflow deploys the site from `main` and enables Pages on its first run. If Pages is restricted by your account plan or repository policy, change the repository visibility or enable Pages in **Settings → Pages** and rerun the workflow.
 
 ## Install on mobile
 
 Open the published HTTPS URL in Chrome or Safari and choose **Add to Home Screen** / **Install app**. The page shell is cached for offline launch; the embedded account itself still requires an internet connection.
+
+The page embeds the configured Apps Script URL. If the deployment does not allow embedding, use the built-in **Open in new tab** link or update its Apps Script deployment to allow iframe access.
