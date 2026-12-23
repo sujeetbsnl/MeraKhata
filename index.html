@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#113c32">
+  <meta name="description" content="A simple, secure home for your everyday accounts.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MeraKhata">
+  <title>MeraKhata — Your accounts, in good order</title>
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://script.google.com">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #173c32;
+      --muted: #64736d;
+      --green: #1d5948;
+      --mint: #dcefe4;
+      --paper: #f5f4ed;
+      --line: #e6e8df;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--paper); color: var(--ink); }
+    button, a { font: inherit; }
+    .page { min-height: 100vh; padding: 0 5.2vw 5vh; }
+    .topbar { height: 88px; max-width: 1440px; margin: auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 19px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: white; box-shadow: 0 6px 14px #1d59482b; }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .top-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .secure-dot { width: 8px; height: 8px; border-radius: 50%; background: #45a77a; box-shadow: 0 0 0 4px #45a77a1c; }
+    main { max-width: 1440px; margin: 0 auto; }
+    .intro { min-height: 242px; padding: 34px 0 30px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .eyebrow { margin: 0 0 12px; color: #43856b; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 800; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(36px, 4vw, 58px); line-height: 1.05; letter-spacing: -.045em; }
+    .subhead { max-width: 480px; margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .intro-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .button { min-height: 48px; border: 0; border-radius: 14px; padding: 0 20px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; text-decoration: none; font-size: 14px; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:focus-visible { outline: 3px solid #6db28d; outline-offset: 3px; }
+    .button-primary { background: var(--green); color: white; box-shadow: 0 8px 18px #1d59482b; }
+    .button-primary:hover { background: #174b3c; box-shadow: 0 11px 22px #1d59483b; }
+    .button-light { background: white; color: var(--ink); border: 1px solid var(--line); }
+    .button svg { width: 17px; height: 17px; }
+    #install-button[hidden] { display: none; }
+    .app-card { position: relative; overflow: hidden; min-height: min(68vh, 760px); border: 1px solid #dfe5dc; border-radius: 24px; background: white; box-shadow: 0 24px 70px #29433612, 0 3px 12px #29433609; }
+    .app-card::before { content: ""; position: absolute; z-index: 1; pointer-events: none; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #5cb58b, #b9dcae 52%, #e4d59b); }
+    .frame-bar { height: 55px; padding: 0 20px; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #edf0e9; background: #fff; }
+    .frame-title { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }
+    .frame-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 10px; color: #28664d; background: #e4f2e8; }
+    .frame-icon svg { width: 16px; height: 16px; }
+    .frame-status { color: #76827a; font-size: 12px; display: flex; align-items: center; gap: 7px; }
+    .frame-status .secure-dot { width: 7px; height: 7px; }
+    .frame-wrap { position: relative; min-height: calc(min(68vh, 760px) - 56px); background: #fbfcf9; }
+    iframe { display: block; width: 100%; height: max(560px, calc(min(68vh, 760px) - 56px)); border: 0; background: white; }
+    .frame-note { padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid #edf0e9; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .frame-note strong { color: var(--ink); font-weight: 650; }
+    .frame-note a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .frame-note a:hover { text-decoration: underline; }
+    footer { max-width: 1440px; margin: 19px auto 0; display: flex; justify-content: space-between; gap: 12px; color: #89938b; font-size: 11px; }
+    @media (min-width: 1500px) { .page { padding-left: max(5.2vw, calc((100vw - 1440px) / 2)); padding-right: max(5.2vw, calc((100vw - 1440px) / 2)); } }
+    @media (max-width: 760px) {
+      .page { padding: 0 16px max(24px, env(safe-area-inset-bottom)); }
+      .topbar { height: 70px; }
+      .brand { font-size: 17px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+      .top-note { font-size: 11px; }
+      .intro { min-height: auto; padding: 28px 2px 24px; align-items: flex-start; flex-direction: column; gap: 20px; }
+      .eyebrow { margin-bottom: 9px; font-size: 10px; }
+      h1 { max-width: 440px; font-size: clamp(38px, 10vw, 50px); }
+      .subhead { margin-top: 10px; font-size: 14px; }
+      .intro-actions { width: 100%; }
+      .intro-actions .button { flex: 1; }
+      .app-card { min-height: 65vh; border-radius: 18px; }
+      .frame-bar { height: 49px; padding: 0 13px; }
+      .frame-title { font-size: 12px; gap: 8px; }
+      .frame-icon { width: 26px; height: 26px; }
+      .frame-status { font-size: 10px; }
+      .frame-wrap { min-height: 65vh; }
+      iframe { height: max(65vh, 520px); }
+      .frame-note { padding: 13px; align-items: flex-start; font-size: 11px; }
+      footer { margin: 14px 2px 0; font-size: 10px; }
+    }
+    @media (max-width: 390px) {
+      .top-note { max-width: 122px; text-align: right; line-height: 1.3; }
+      .frame-note { flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="MeraKhata home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5h14M5 12h14M5 16.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3.75h16A1.25 1.25 0 0 1 21.25 5v14A1.25 1.25 0 0 1 20 20.25H4A1.25 1.25 0 0 1 2.75 19V5A1.25 1.25 0 0 1 4 3.75Z" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span>MeraKhata</span>
+      </a>
+      <div class="top-note"><span class="secure-dot" aria-hidden="true"></span><span>Your accounts, in good order</span></div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">A little more clarity, every day</p>
+          <h1 id="page-title">Your money,<br>in good order.</h1>
+          <p class="subhead">A calm, simple place to keep your accounts close. Pick up right where you left off.</p>
+        </div>
+        <div class="intro-actions">
+          <button class="button button-primary" id="install-button" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Install app
+          </button>
+          <a class="button button-light" href="https://script.google.com/macros/s/AKfycbyopsrJX3wSr5vp1qmBZuohiCd6U7_DhPX5HMHEC_Hor1GfWPFCk1tgCE2MTo780NG2/exec" target="_blank" rel="noopener noreferrer">
+            Open in new tab
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6m-1-5-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </a>
+        </div>
+      </section>
+      <section class="app-card" aria-label="MeraKhata account application">
+        <div class="frame-bar">
+          <div class="frame-title"><span class="frame-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5h14M5 12h14M5 16.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span> Your khata</div>
+          <div class="frame-status"><span class="secure-dot" aria-hidden="true"></span> Secure connection</div>
+        </div>
+        <div class="frame-wrap">
+          <iframe title="MeraKhata account app" src="https://script.google.com/macros/s/AKfycbyopsrJX3wSr5vp1qmBZuohiCd6U7_DhPX5HMHEC_Hor1GfWPFCk1tgCE2MTo780NG2/exec" allow="clipboard-read; clipboard-write" loading="eager"></iframe>
+        </div>
+        <div class="frame-note"><span><strong>Having trouble viewing your account?</strong> Some browsers open it more reliably in a new tab.</span><a href="https://script.google.com/macros/s/AKfycbyopsrJX3wSr5vp1qmBZuohiCd6U7_DhPX5HMHEC_Hor1GfWPFCk1tgCE2MTo780NG2/exec" target="_blank" rel="noopener noreferrer">Open account ↗</a></div>
+      </section>
+    </main>
+    <footer><span>Made for everyday peace of mind.</span><span>MeraKhata · Private by design</span></footer>
+  </div>
+  <script>
+    let installPrompt;
+    const installButton = document.getElementById('install-button');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.hidden = false;
+    });
+    installButton.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.hidden = true;
+    });
+    window.addEventListener('appinstalled', () => { installButton.hidden = true; });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch((error) => console.error('Service worker registration failed:', error)));
+    }
+  </script>
+</body>
+</html>

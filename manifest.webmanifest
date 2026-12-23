@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "MeraKhata — Your accounts, in good order",
+  "short_name": "MeraKhata",
+  "description": "A simple, secure home for your everyday accounts.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f4ed",
+  "theme_color": "#113c32",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
